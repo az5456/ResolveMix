@@ -18,7 +18,7 @@ Download [ResolveMix V1.0 English](downloads/ResolveMix-V1.0-ENG.zip) and extrac
 
 Blank shortcut fields retain the native Resolve functions. Click **Disable mappings** or close the application to stop remapping. If the filter denies access, the application offers **Run as administrator**.
 
-The included configuration assigns A to CAM7, S to CAM8, F11 to FULL VIEW and B to RIPPLE OVERWRITE. You can edit these assignments in the application.
+The included test configuration assigns A to CAM7, S to CAM8, F11 to FULL VIEW and B to RIPPLE OVERWRITE. You can edit these assignments in the application.
 
 ## Requirements and tested configuration
 
