@@ -2,6 +2,8 @@
 
 Custom keyboard shortcuts for selected buttons on the DaVinci Resolve Speed Editor, with native Resolve control for the remaining buttons and the jog wheel.
 
+> **Experimental software.** ResolveMix has not been extensively tested. Use it at your own risk.
+
 ResolveMix consists of an English Windows application and a device-specific USB HID filter. For example, mapping `CAM1 = F13` makes Resolve receive F13 when CAM1 is pressed. The filter removes CAM1 from the native button report, so its original camera action is suppressed.
 
 ## Download and install
