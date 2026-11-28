@@ -81,6 +81,10 @@ To create a new locally test-signed package, run the helper from an administrato
 
 The helper creates a new 50-year test certificate and signs the SYS and catalog. Use a fresh output directory. The output has a new certificate thumbprint, so update the installation package and uninstallation instructions when distributing it. Private signing keys are deleted by the helper after signing.
 
+## AI-assisted development
+
+ResolveMix was developed with substantial assistance from OpenAI ChatGPT/Codex, building on the open-source projects credited below. Requirements and hardware testing were provided by the project owner.
+
 ## License and acknowledgements
 
 This project retains the original Apache-2.0 license and attribution notices from Speed Editor Key Remapper. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
