@@ -6,6 +6,8 @@ Custom keyboard shortcuts for selected buttons on the DaVinci Resolve Speed Edit
 
 ResolveMix consists of a Windows application and a device-specific USB HID filter. For example, mapping `CAM1 = F13` makes Resolve receive F13 when CAM1 is pressed. The filter removes CAM1 from the native button report, so its original camera action is suppressed. All buttons without custom mapping keep their full native function in DaVinci Resolve.
 
+Windows Test Mode must remain enabled while using the included test-signed driver. This relaxes Windows’ system-wide driver-signature checks and may increase security risks.
+
 ## Download and install
 
 Download [ResolveMix V1.0 English](downloads/ResolveMix-V1.0-ENG.zip) and extract the entire folder.
