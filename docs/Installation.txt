@@ -1,0 +1,142 @@
+﻿RESOLVEMIX - FINAL V1.0 ENG
+Installing on another PC
+28 November 2026
+
+Requirements
+
+- Windows 10 or Windows 11 on an x64 PC, build 19041 or later.
+  Tested on Windows 10 22H2. Windows 11 and other PCs have not been
+  tested in practice.
+- DaVinci Resolve installed. Tested with Resolve 20.0.0.49.
+- A Speed Editor connected by USB.
+- Administrator rights to install the driver.
+- The complete "Final V1.0 ENG" folder.
+
+This software supports one connected Speed Editor.
+Bluetooth has not been tested with this filter.
+Install Blackmagic's software and device drivers using its usual installers.
+
+1. Copy the folder
+
+Copy the complete "Final V1.0 ENG" folder to a permanent location,
+such as Documents. Extract the folder from the ZIP before using it.
+Keep all files and subfolders together.
+
+The driver has already been built and test-signed.
+You do not need the Windows Driver Kit, the EWDK ISO or Visual Studio.
+
+2. Enable Windows Test Mode
+
+This locally test-signed driver requires Windows Test Mode.
+Test Mode applies system-wide and also allows other test-signed
+kernel drivers to load. Windows displays "Test Mode" in the desktop corner.
+
+Open Start and type PowerShell. Right-click Windows PowerShell,
+select "Run as administrator" and approve the Windows prompt.
+
+Paste the following line and press Enter.
+
+bcdedit.exe /set '{current}' testsigning on
+
+When Windows reports that the operation completed successfully,
+save your work and restart Windows using Start, then Restart.
+
+If Secure Boot or another setting prevents the command from succeeding,
+stop here and keep the exact error message. Clarify the required change
+before modifying BIOS or Windows security settings. BitLocker can request
+a recovery key after changes to boot or firmware settings.
+
+3. Install the driver
+
+Close Resolve and all remappers. Connect the Speed Editor by USB.
+Open your copy of "Final V1.0 ENG".
+
+Right-click "Install-driver.cmd" and select "Run as administrator".
+Approve the Windows prompt.
+
+The script imports the included test certificate into the "Trusted Root
+Certification Authorities" and "Trusted Publishers" certificate stores,
+then installs the USB filter.
+
+The window should report that the driver package was installed successfully.
+Its published name will be similar to "oem42.inf".
+Windows assigns different numbers on different PCs. You can record the
+name, although the removal script can find the installed packages itself.
+
+If an error appears, keep its exact text.
+If Windows requests a restart, restart Windows.
+
+The native Windows tools display their messages in the Windows
+display language.
+
+4. Start the application
+
+Open Resolve and a project.
+Double-click "ResolveMix.exe".
+
+The table shows your current mappings from ResolveMix.ini.
+This English package includes the mappings copied from the German package.
+
+CAM7 = A
+CAM8 = S
+FULL_VIEW = F11
+RIPPLE_OVERWRITE = B
+
+All other fields are blank and keep the native functions.
+
+Enter a shortcut such as F13 or CTRL+J.
+A blank field uses the native Resolve function.
+"Save" saves your mappings.
+"Enable mappings" saves and activates them.
+Switch back to Resolve to use them.
+
+If filter access is denied, first close any running console client or
+another ResolveMix instance. If necessary, click "Run as administrator"
+and approve the Windows prompt.
+You can also right-click ResolveMix.exe and select "Run as administrator".
+
+To assign F13 through F24 in Resolve, open Keyboard Customization,
+select the action, click its shortcut field and press the mapped
+Speed Editor button. Resolve should recognize the assigned key,
+for example F13.
+
+5. Everyday use
+
+Keep ResolveMix running while using custom mappings.
+"Disable mappings" or closing the window stops the mappings and restores
+the buttons' native functions.
+To enable the mappings again, open Resolve and click "Enable mappings".
+
+Disable mappings before editing the table.
+Save your changes and enable mappings again.
+The table is locked during an active session.
+
+ResolveMix.ini stores your mappings.
+Back it up together with the application to keep your settings.
+
+6. If the filter is unavailable
+
+Check the USB connection and Windows Test Mode.
+Close Resolve and ResolveMix, reconnect the Speed Editor and reopen
+the applications.
+Keep the original Speed Editor Key Remapper closed while using ResolveMix.
+Only one ResolveMix client can use the filter control channel at a time.
+The German and English applications access the same installed filter.
+
+7. Package information
+
+"Final V1.0 ENG" identifies this English distribution.
+It includes the second filter version that was tested with real hardware.
+The driver and catalog files form one signed package.
+Changing them after signing invalidates the package signature.
+
+The included test certificate expires on 27 November 2076.
+The signature has no timestamp. This certificate lifetime does not
+guarantee compatibility with future Windows versions.
+
+Windows documentation
+https://learn.microsoft.com/en-us/windows-hardware/drivers/install/the-testsigning-boot-configuration-option
+https://learn.microsoft.com/en-us/windows-hardware/drivers/install/installing-test-signed-driver-packages
+
+See "02-Uninstallation.txt" to restore the original configuration.
+

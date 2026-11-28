@@ -1,0 +1,18 @@
+Speed Editor Key Remapper for Windows
+Copyright 2026 the Speed Editor Key Remapper authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The Speed Editor authentication routine and its constants (HidDevice.AuthResponse in
+Core.cs) are derived from bmd.py in smunaut/blackmagic-misc
+(https://github.com/smunaut/blackmagic-misc), licensed under the Apache License,
+Version 2.0.
+
+The key and lamp tables were cross-checked against, and the key positions of the pad view
+(PadView.cs) are taken from, Julusian/node-blackmagic-controller
+(https://github.com/Julusian/node-blackmagic-controller, packages/core/src/models/definitions.ts),
+MIT licence.
+
+This project is not affiliated with, endorsed by or supported by Blackmagic Design.
+DaVinci Resolve and DaVinci Resolve Speed Editor are trademarks of Blackmagic Design
+Pty. Ltd.; they are named here only to describe which hardware this software works with.

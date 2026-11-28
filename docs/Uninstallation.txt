@@ -1,0 +1,137 @@
+﻿RESOLVEMIX - FINAL V1.0 ENG
+Removing ResolveMix and restoring the original configuration
+
+For temporary use of the original buttons, click "Disable mappings"
+in ResolveMix or close the application.
+
+Follow these steps to remove ResolveMix completely.
+
+1. Close the applications
+
+Close DaVinci Resolve, ResolveMix and any running ResolveMix console client.
+Press Ctrl+C to stop the console client.
+Close both the German and English ResolveMix applications if open.
+
+2. Remove the ResolveMix driver packages
+
+Open "Final V1.0 ENG".
+Right-click "Remove-driver.cmd" and select "Run as administrator".
+Approve the Windows prompt.
+
+The script searches installed Windows INF files for the unique
+ResolveMix extension ID and this project's provider name.
+It lists the matching oem package names. It can find the earlier
+test versions as well as the current version, even when Windows has
+assigned different package numbers on another PC.
+
+Read the list. Type Y and press Enter to confirm removal.
+
+The script should report "ResolveMix packages removed".
+Restart Windows if requested.
+If an error appears, keep the exact message and leave Test Mode enabled
+until the removal issue has been resolved. You can run the script again.
+
+Windows' original HID driver and Blackmagic's drivers are used again.
+ResolveMix was installed as an additional extension. Removing that
+extension restores the original device path.
+
+The native Windows tools display their messages in the Windows
+display language.
+
+3. Restart and check the original functions
+
+Restart Windows using Start, then Restart.
+Reconnect the Speed Editor by USB if necessary.
+Open Resolve with ResolveMix closed. Test a button and the jog wheel.
+The Speed Editor should work with its native functions again.
+
+4. Turn off Test Mode
+
+If you enabled Test Mode only for ResolveMix,
+open Windows PowerShell as administrator.
+
+Paste this line and press Enter.
+
+bcdedit.exe /set '{current}' testsigning off
+
+After the success message, restart Windows again.
+The "Test Mode" watermark should disappear.
+
+If other test-signed drivers require Test Mode, account for their
+requirements before turning it off.
+
+5. Remove the imported test certificates
+
+Do this after removing the driver packages.
+This removes the trust entries created during our installation.
+
+Press Windows+R, enter certlm.msc and press Enter.
+Approve an administrator prompt if shown.
+
+Expand "Trusted Root Certification Authorities", then "Certificates".
+Find "ResolveMix Local Driver Test".
+Double-click it, select Details and check the Thumbprint field.
+The certificate included in this package has the following thumbprint,
+with spaces omitted.
+
+62E1077D420C93649AF8A2636583EC0AD1267E45
+
+Close the certificate window, right-click the matching certificate
+and select Delete.
+Repeat under "Trusted Publishers", then "Certificates".
+
+The original project PC also received certificates for earlier
+test versions. Their thumbprints are
+
+0E1B3316BFC3157D57999225D171B4499A3AF653
+
+F8015C5C5D374C43D08094F261F86AF313F6B37E
+
+You can remove these matching ResolveMix certificates from both stores too.
+They will usually be absent on a newly configured PC.
+
+6. Remove the application files
+
+Back up ResolveMix.ini if you want to keep your mappings.
+You can then delete the "Final V1.0 ENG" folder.
+Remove any shortcuts or startup entries you created yourself.
+If you also keep a German copy, its program files are in its own folder.
+Both language editions share the same driver.
+
+Shortcuts you assigned in DaVinci Resolve remain in Resolve's settings.
+Open Keyboard Customization and remove the shortcuts you added for
+ResolveMix if you want to undo those changes.
+
+If you used an additional tool to hide the Test Mode watermark,
+use that tool's uninstall or undo function to restore its changes.
+
+If automatic removal does not start
+
+Open Command Prompt as administrator and run
+
+pnputil.exe /enum-drivers
+
+Find entries with original name "resolvemix.inf" and provider
+"Resolve Speed Editor project".
+Record each published name, such as "oemNN.inf".
+
+Remove the older versions first and the newest version last,
+using the actual name Windows displayed for each package.
+
+pnputil.exe /delete-driver oemNN.inf /uninstall
+
+Replace NN with the number on your PC.
+The original project PC initially had oem105.inf and oem106.inf.
+Other PCs and later installations can have different numbers.
+Always use the numbers shown on the PC you are working on.
+
+If Windows was started without Test Mode before removal
+
+Windows may block our filter's signature and prevent the affected
+Speed Editor interface from starting.
+The removal script and PnPUtil still work in that situation.
+They do not require a working connection to the Speed Editor.
+
+Windows documentation
+https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-an-extension-inf-file
+

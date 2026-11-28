@@ -1,0 +1,57 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=Extension
+ClassGuid={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId={27d6a906-e53e-4b04-90c9-abff7f082fac}
+Provider=%Provider%
+DriverVer=11/27/2026,0.1.0.0
+CatalogFile=ResolveMix.cat
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTamd64.10.0...19041
+
+[Models.NTamd64.10.0...19041]
+%Device%=Install,HID\VID_1EDB&PID_DA0E&MI_02
+
+[Install.NT]
+CopyFiles=DriverFiles
+
+[DestinationDirs]
+DriverFiles=13
+
+[DriverFiles]
+ResolveMix.sys
+
+[Install.NT.Filters]
+AddFilter=ResolveMix,,FilterSettings
+
+[FilterSettings]
+FilterPosition=Upper
+
+[Install.NT.Services]
+AddService=ResolveMix,0,Service
+
+[Service]
+DisplayName=%Device%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\ResolveMix.sys
+
+[Install.NT.Wdf]
+KmdfService=ResolveMix,WdfSettings
+
+[WdfSettings]
+KmdfLibraryVersion=1.15
+
+[SourceDisksNames]
+1=%Disk%,,,
+
+[SourceDisksFiles]
+ResolveMix.sys=1
+
+[Strings]
+Provider="Resolve Speed Editor project"
+Device="Resolve Speed Editor USB mix filter"
+Disk="ResolveMix driver package"

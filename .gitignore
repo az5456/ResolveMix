@@ -1,0 +1,12 @@
+/build/
+/driver/x64/
+/driver/Debug/
+/driver/Release/
+.vs/
+*.user
+*.suo
+*.pfx
+*.pvk
+*.key
+*.tmp
+
