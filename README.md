@@ -91,7 +91,9 @@ ResolveMix was developed with substantial assistance from OpenAI ChatGPT/Codex, 
 
 ## License and acknowledgements
 
-This project retains the original Apache-2.0 license and attribution notices from Speed Editor Key Remapper. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+ResolveMix builds on [Speed Editor Key Remapper for Windows](https://github.com/zabique/speed-editor-key-remapper). The shared C# engine (`src/Core.cs`) and application icon (`src/app.ico`) are reused unchanged from that Apache-2.0 project. ResolveMix adds the USB filter, the filter client and its graphical interface for remapping selected buttons while Resolve retains native control of the device.
+
+The original copyright and attribution notices are retained. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 The Speed Editor authentication code derives from [smunaut/blackmagic-misc](https://github.com/smunaut/blackmagic-misc). Button and lamp definitions were cross-checked against [Julusian/node-blackmagic-controller](https://github.com/Julusian/node-blackmagic-controller).
 

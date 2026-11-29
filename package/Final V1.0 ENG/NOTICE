@@ -16,3 +16,13 @@ MIT licence.
 This project is not affiliated with, endorsed by or supported by Blackmagic Design.
 DaVinci Resolve and DaVinci Resolve Speed Editor are trademarks of Blackmagic Design
 Pty. Ltd.; they are named here only to describe which hardware this software works with.
+
+ResolveMix attribution addendum
+
+ResolveMix reuses the shared C# engine (Core.cs) and application icon (app.ico)
+from Speed Editor Key Remapper for Windows, published at
+https://github.com/zabique/speed-editor-key-remapper
+under the Apache License, Version 2.0.
+These two files are retained unchanged in src/Core.cs and src/app.ico.
+ResolveMix adds the device-specific USB filter, filter client and graphical
+interface for simultaneous native Resolve control and custom button mappings.
